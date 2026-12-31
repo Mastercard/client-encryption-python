@@ -15,10 +15,15 @@ jobs:
     strategy:
       matrix:
         python-version:
-          - 3.8
-          - 3.9
+          - "3.8"
+          - "3.9"
+          - "3.10"
+          - "3.11"
+          - "3.12"
+          - "3.13"
         include:
-          - os: "ubuntu-latest"
+          # ubuntu-latest has no Python 3.8/3.9 builds
+          - os: "ubuntu-24.04"
     steps:
       - uses: actions/checkout@v2
         with:
